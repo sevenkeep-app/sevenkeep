@@ -1,0 +1,24 @@
+# ambientes e builds
+.venv/
+__pycache__/
+build/
+build_mac/
+dist/
+dist_mac/
+dist_exe_unico/
+instalador/
+*.spec
+# executaveis de terceiros (baixados pelos scripts de build; vao so nos instaladores)
+bin/
+# gerados a cada build
+legal/gerado/
+legal/licenses/python/
+legal/THIRD_PARTY_LICENSES.txt
+# simbolo oficial da IASD e icones derivados (marca registrada; nao publicados)
+assets/icone.ico
+assets/icone.png
+assets/splash.png
+web/assets/simbolo-branco.png
+# sistema
+.DS_Store
+Thumbs.db
