@@ -1,0 +1,108 @@
+﻿SEVENKEEP — POLÍTICA DE PRIVACIDADE
+Versão 1.0 — dezembro de 2026
+Responsável: Projeto SevenKeep — contato: sevenkeep.app@gmail.com
+
+Esta política descreve o que o SevenKeep realmente faz com dados, conforme o
+funcionamento do programa nesta versão. Ela considera a Lei Geral de Proteção
+de Dados (Lei nº 13.709/2018 — LGPD).
+
+
+1. RESUMO
+
+- O SevenKeep não tem cadastro, conta ou login próprio.
+- O SevenKeep não tem servidor próprio e não envia ao desenvolvedor nenhum
+  dado sobre você, sobre o seu computador ou sobre o que você baixa.
+- Não há telemetria, estatísticas de uso, anúncios, rastreadores nem envio
+  automático de relatórios de erro.
+- Tudo o que o programa guarda fica no seu computador.
+- O programa se conecta à internet apenas para as finalidades do item 3.
+
+
+2. O QUE FICA GUARDADO NO SEU COMPUTADOR
+
+Na pasta de dados do programa:
+  Windows: %APPDATA%\SevenKeep
+  macOS:   ~/Library/Application Support/SevenKeep
+
+- config.json — suas preferências: nome da igreja, tema, pasta de downloads,
+  resolução e formato de áudio padrão, separação em pastas, atualização
+  automática e, se você escolher, qual navegador usar para cookies.
+- historico.json — a lista da Biblioteca (até 500 itens): título, local do
+  arquivo no seu computador, tipo, qualidade, nome do site de origem e data.
+  O link de origem não é guardado nesse arquivo.
+- bin/ — cópias do yt-dlp, ffmpeg e ffprobe usadas pelo programa.
+
+Os arquivos baixados ficam na pasta que você escolher. O yt-dlp grava dentro
+deles metadados do próprio conteúdo (como título, autor, descrição, link de
+origem e miniatura), como fazem os arquivos de mídia em geral.
+
+Esses dados não saem do seu computador por ação do SevenKeep. Para apagá-los,
+use "Excluir" na Biblioteca ou apague a pasta de dados acima. A desinstalação
+remove o programa, mas mantém essa pasta para não perder suas configurações;
+apague-a manualmente se quiser.
+
+
+3. QUANDO O PROGRAMA SE CONECTA À INTERNET
+
+a) Sites dos conteúdos. Quando você cola um link, o yt-dlp se conecta ao site
+   daquele link (YouTube, Instagram, Facebook, TikTok etc.) e aos servidores de
+   distribuição dele para ler as informações e baixar o conteúdo. A miniatura
+   mostrada na tela também é carregada desses servidores. Como em qualquer
+   acesso pela internet, esses sites recebem o seu endereço IP e dados técnicos
+   da conexão, e aplicam as políticas de privacidade deles.
+
+b) Atualização do yt-dlp. Com a opção "atualizar automaticamente" ligada (padrão),
+   a cada abertura do programa o yt-dlp consulta o GitHub (github.com e
+   servidores relacionados) para verificar e baixar a versão mais recente.
+   O GitHub recebe o seu endereço IP e dados técnicos da conexão. Você pode
+   desligar essa opção em Configurações.
+
+c) Nada mais. O SevenKeep não se conecta a nenhum servidor do desenvolvedor.
+
+
+4. COOKIES E SESSÕES DE NAVEGADOR (OPCIONAL, DESLIGADO POR PADRÃO)
+
+Se você escolher um navegador em Configurações, o yt-dlp lerá, no seu próprio
+computador, os cookies de sessão desse navegador e os enviará somente ao site
+do link que está sendo baixado — exatamente como o navegador faria — para
+acessar conteúdos que a sua conta já pode ver. Esses cookies não são copiados
+para os arquivos do SevenKeep nem enviados ao desenvolvedor. O sistema pode
+pedir sua permissão para essa leitura. Para desligar, escolha "Nenhum".
+
+
+5. ÁREA DE TRANSFERÊNCIA
+
+Para sugerir um link que você acabou de copiar, o SevenKeep lê a área de
+transferência (o "copiar e colar") quando a janela do programa fica ativa ou
+quando você clica em "Colar". Ele só usa o conteúdo se for um link. Esse texto não é guardado nem enviado a ninguém.
+
+
+6. CONTATO POR E-MAIL
+
+Se você escrever para sevenkeep.app@gmail.com, o desenvolvedor receberá o seu
+endereço de e-mail e o que você enviar. Esses dados serão usados apenas para
+responder a você, não serão vendidos nem compartilhados, e serão apagados
+quando não forem mais necessários, salvo obrigação legal. O e-mail é operado
+pelo Google (Gmail), conforme a política de privacidade do Google.
+
+
+7. SEUS DIREITOS (LGPD)
+
+Quanto aos dados que o desenvolvedor efetivamente receber (item 6), você pode
+pedir confirmação, acesso, correção, exclusão e demais direitos do art. 18 da
+LGPD pelo e-mail sevenkeep.app@gmail.com. Os dados guardados apenas no seu
+computador (item 2) estão sob o seu controle e podem ser apagados por você a
+qualquer momento.
+
+
+8. CRIANÇAS
+
+O SevenKeep não coleta dados de ninguém, inclusive de crianças e adolescentes.
+Recomenda-se que o uso por menores seja acompanhado por um responsável.
+
+
+9. ALTERAÇÕES
+
+Se uma versão futura mudar o que está descrito aqui (por exemplo, incluindo
+verificação de atualizações do próprio SevenKeep), esta política será
+atualizada junto com o programa.

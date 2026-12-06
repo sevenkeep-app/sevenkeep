@@ -1,0 +1,179 @@
+SEVENKEEP — LICENÇAS DE TERCEIROS (THIRD-PARTY LICENSES)
+==============================================================================
+
+O SevenKeep é software livre e gratuito, licenciado sob a GNU General Public
+License versão 3 (ver LICENSE.txt). Código-fonte: https://github.com/sevenkeep-app/sevenkeep Para funcionar,
+ele usa componentes de outros autores, cada um com a sua própria licença. Este
+documento identifica esses componentes, suas licenças, onde obter o código-fonte
+e onde estão os textos integrais das licenças.
+
+Os textos das licenças estão no idioma original (inglês) e são os únicos que têm
+valor. Qualquer explicação em português neste arquivo é apenas informativa e não
+substitui nem altera as licenças originais.
+
+Os direitos que as licenças deles concedem a você continuam valendo integralmente,
+inclusive o direito de usar, estudar, modificar e redistribuir esses componentes
+nos termos das respectivas licenças.
+
+Contato para qualquer assunto de licenças: sevenkeep.app@gmail.com
+
+
+------------------------------------------------------------------------------
+PARTE A — COMO O SEVENKEEP USA OS COMPONENTES
+------------------------------------------------------------------------------
+
+1. Dentro do programa SevenKeep (empacotados pelo PyInstaller):
+   intérprete Python e bibliotecas Python de licenças permissivas (PSF, BSD, MIT).
+   Nenhuma biblioteca sob GPL ou LGPL é incorporada ao programa.
+
+2. Ao lado do programa, como executáveis independentes (pasta "bin"):
+   yt-dlp, ffmpeg e ffprobe. O SevenKeep não incorpora nem vincula (estática ou
+   dinamicamente) o código deles: apenas inicia esses programas como processos
+   separados, passando argumentos de linha de comando e lendo o texto que eles
+   imprimem. Eles são distribuídos sem modificação, exatamente como publicados
+   pelos seus fornecedores, e podem ser substituídos por qualquer outra versão.
+
+3. Atualização do yt-dlp: quando a opção de atualização automática está ligada,
+   o próprio yt-dlp baixa a versão mais recente diretamente do projeto oficial
+   (github.com/yt-dlp/yt-dlp). Essas versões atualizadas são obtidas pelo usuário
+   junto ao projeto yt-dlp, sob as licenças publicadas por ele.
+
+
+------------------------------------------------------------------------------
+PARTE B — COMPONENTES
+------------------------------------------------------------------------------
+
+As versões exatas de cada instalador estão em "gerado/INVENTARIO-windows.txt" e
+"gerado/INVENTARIO-macos.txt", gerados automaticamente a cada build a partir dos
+arquivos que realmente vão no instalador (incluindo o SHA-256 dos executáveis).
+Esses inventários estão reproduzidos na PARTE D.
+
+B1. FFmpeg e FFprobe  (executáveis externos)
+    Projeto: FFmpeg — https://ffmpeg.org — Copyright (c) the FFmpeg developers
+    Licença da compilação distribuída: GNU General Public License versão 3 ou
+    posterior (GPL-3.0-or-later). As compilações usadas foram configuradas com
+    --enable-gpl e --enable-version3 e incluem bibliotecas GPL (x264, x265).
+    Não incluem componentes "nonfree" (--enable-nonfree não é usado).
+    Texto integral: licenses/GPL-3.0.txt
+
+    macOS (Apple Silicon): FFmpeg 9.1, compilação "release" estática de
+      Martin Riedl — https://ffmpeg.martin-riedl.de
+      Script de compilação (Apache-2.0): https://git.martin-riedl.de/ffmpeg/build-script
+      Configuração exata: gerado/ffmpeg-macos-versao.txt
+      Bibliotecas incorporadas estaticamente nessa compilação, segundo a sua
+      configuração (licenças conforme os projetos oficiais):
+        x264 (GPL-2.0-or-later), x265 (GPL-2.0-or-later), LAME (LGPL-2.0-or-later),
+        libbluray (LGPL-2.1-or-later), libklvanc (LGPL-2.1-or-later),
+        zvbi (GPL-2.0-or-later / LGPL-2.0-or-later, conforme o arquivo),
+        SRT (MPL-2.0), OpenSSL 3 (Apache-2.0), libxml2 (MIT), FreeType (FTL ou
+        GPL-2.0), Fontconfig (licença MIT-like), HarfBuzz (MIT), libass (ISC),
+        fribidi (LGPL-2.1-or-later, dependência do libass), Snappy (BSD-3-Clause),
+        libvmaf (BSD-2-Clause-Patent), zimg (WTFPL), libaom (BSD-2-Clause +
+        AOMedia Patent License 1.0), dav1d (BSD-2-Clause), OpenH264 (BSD-2-Clause),
+        OpenJPEG (BSD-2-Clause), rav1e (BSD-2-Clause + AOMedia Patent License),
+        SVT-AV1 (BSD-3-Clause-Clear + AOMedia Patent License), libvpx (BSD-3-Clause),
+        VVenC (BSD-3-Clause-Clear), libwebp (BSD-3-Clause), Opus (BSD-3-Clause),
+        libvorbis (BSD-3-Clause), libtheora (BSD-3-Clause), zlib (Zlib),
+        bzip2 (bzip2-1.0.6).
+
+    Windows (x64): FFmpeg, compilação "master gpl" do projeto yt-dlp/FFmpeg-Builds
+      (baseado em BtbN/FFmpeg-Builds) — https://github.com/yt-dlp/FFmpeg-Builds
+      Scripts de compilação: licença MIT (repositório citado). O projeto informa
+      que não aplica modificações (patches) ao código do FFmpeg.
+      Versão, configuração e licença exatas: gerado/ffmpeg-windows-versao.txt
+
+B2. yt-dlp  (executável externo)
+    Projeto: https://github.com/yt-dlp/yt-dlp — Copyright: yt-dlp contributors
+    O código do yt-dlp é dedicado ao domínio público pela The Unlicense
+    (licenses/Unlicense.txt). ATENÇÃO: os executáveis distribuídos (yt-dlp.exe e
+    yt-dlp_macos) são gerados com PyInstaller e incluem código de terceiros sob
+    outras licenças, entre eles mutagen (GPL-2.0-or-later). Por isso, segundo o
+    próprio projeto, o executável como um todo é licenciado sob a
+    GPL-3.0-or-later.
+    Componentes incluídos no executável (conforme o arquivo de licenças do
+    próprio yt-dlp): Python (PSF-2.0), OpenSSL 3 (Apache-2.0), SQLite (domínio
+    público), liblzma (0BSD), mpdecimal (BSD-2-Clause), zlib, Expat (MIT),
+    libffi (MIT), bzip2, curl_cffi / curl-impersonate / curl / BoringSSL /
+    c-ares / nghttp2 / ngtcp2 / nghttp3 / zstd, brotli (MIT), cffi, pycparser,
+    mutagen (GPL-2.0-or-later), PyCryptodome (domínio público e BSD-2-Clause),
+    certifi (MPL-2.0), requests (Apache-2.0), charset-normalizer (MIT),
+    idna (BSD-3-Clause), urllib3 (MIT), websockets (BSD-3-Clause), meriyah e
+    astring (componentes JavaScript do yt-dlp-ejs).
+    Textos integrais, como publicados pelo yt-dlp:
+      gerado/yt-dlp-THIRD_PARTY_LICENSES-windows.txt
+      gerado/yt-dlp-THIRD_PARTY_LICENSES-macos.txt
+    (extraídos automaticamente de dentro dos próprios executáveis distribuídos)
+
+B3. Python  (embutido no programa)
+    Python Software Foundation — https://www.python.org
+    Licença: Python Software Foundation License Version 2 (PSF-2.0).
+    Copyright (c) 2001 Python Software Foundation; All Rights Reserved.
+    O SevenKeep não modificou o Python.
+    Texto integral: licenses/python/Python-LICENSE.txt (copiado da instalação
+    usada no build). Versões: ver inventários.
+
+B4. pywebview  (biblioteca, embutida)
+    https://github.com/r0x0r/pywebview — Copyright (c) Roman Sirokov and
+    contributors. Licença: BSD-3-Clause.
+    Dependências também embutidas: bottle (MIT, Marcel Hellkamp),
+    proxy_tools (MIT), typing_extensions (PSF-2.0).
+    No macOS: PyObjC (pyobjc-core e frameworks Cocoa, WebKit, Quartz, Security,
+    UniformTypeIdentifiers) — MIT, Ronald Oussoren e colaboradores.
+    No Windows: pythonnet e clr_loader (MIT) e os componentes Microsoft Edge
+    WebView2 que acompanham o pywebview (licença da Microsoft que acompanha o
+    pacote). A lista exata está no inventário do Windows.
+
+B5. Send2Trash  (biblioteca, embutida)
+    https://github.com/arsenetar/send2trash — Copyright (c) Virgil Dupras,
+    Andrew Senetar e colaboradores. Licença: BSD-3-Clause.
+
+B6. PyInstaller  (empacotador)
+    https://pyinstaller.org — Licença: GPL-2.0-or-later com exceção especial.
+    A exceção do bootloader permite distribuir programas gerados pelo PyInstaller
+    sob qualquer licença, inclusive proprietária. Partes de tempo de execução do
+    PyInstaller usam licença Apache-2.0. Texto: licenses/python/pyinstaller-*/COPYING.txt
+
+B7. Bibliotecas do sistema operacional
+    O SevenKeep usa componentes que já fazem parte do Windows e do macOS (por
+    exemplo, WebView2/Edge no Windows e WebKit no macOS). Eles não são
+    distribuídos com o SevenKeep.
+
+As condições das licenças BSD e MIT acima — manter os avisos de copyright, a
+lista de condições e o aviso de ausência de garantia — são cumpridas pela
+reprodução integral dos textos, na PARTE E.
+
+
+------------------------------------------------------------------------------
+PARTE C — CÓDIGO-FONTE CORRESPONDENTE (GPL)
+------------------------------------------------------------------------------
+
+O FFmpeg/FFprobe e o executável do yt-dlp são distribuídos sob a GPL. Você tem
+direito ao código-fonte correspondente exato das versões que acompanham cada
+versão do SevenKeep.
+
+1. Onde obter:
+   - FFmpeg: código-fonte da versão indicada no inventário em
+     https://ffmpeg.org/releases/ (versões "release") ou no repositório
+     https://git.ffmpeg.org/ffmpeg.git (versões "N-xxxxx-g<commit>": o commit
+     está no próprio número da versão).
+   - Scripts de compilação: https://git.martin-riedl.de/ffmpeg/build-script
+     (macOS) e https://github.com/yt-dlp/FFmpeg-Builds (Windows).
+   - yt-dlp: código-fonte da versão indicada no inventário em
+     https://github.com/yt-dlp/yt-dlp/releases (arquivo yt-dlp.tar.gz da
+     mesma versão); o projeto yt-dlp também oferece os fontes dos componentes
+     incluídos pelo e-mail maintainers@yt-dlp.org.
+   - SevenKeep: https://github.com/sevenkeep-app/sevenkeep
+   - Pacote de fontes de terceiros: para cada versão publicada do SevenKeep,
+     o pacote "SevenKeep-<versão>-fontes-de-terceiros" reúne os fontes exatos
+     acima e é publicado junto com os instaladores, na página de versões
+     (Releases) do repositório.
+
+2. Oferta: se você não conseguir obter algum desses fontes, escreva para
+   sevenkeep.app@gmail.com informando a versão do SevenKeep e o sistema. O
+   código-fonte correspondente será fornecido sem custo, por um período de pelo
+   menos três anos após a última distribuição da versão em questão.
+
+
+------------------------------------------------------------------------------
+PARTE D — INVENTÁRIOS DE BUILD (versões exatas)
+------------------------------------------------------------------------------

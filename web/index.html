@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SevenKeep</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Menu principal">
+    <div class="brand">
+      <img src="assets/simbolo-branco.png" alt="Símbolo da Igreja Adventista do Sétimo Dia" class="brand-symbol" onerror="this.style.visibility='hidden'">
+      <div class="brand-text">
+        <span class="brand-iasd">IASD</span>
+        <span class="brand-church" id="churchName">Nome da igreja</span>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="nav-item active" data-view="baixar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Baixar
+      </button>
+      <button class="nav-item" data-view="fila">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Baixando<span class="badge" id="queueBadge" hidden>0</span>
+      </button>
+      <button class="nav-item" data-view="biblioteca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Biblioteca
+      </button>
+      <button class="nav-item" data-view="config">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Configurações
+      </button>
+    </div>
+    <div class="side-foot">
+      <span class="app-name">SevenKeep</span>
+      <span class="made-by">Feito com <span class="heart" aria-label="amor">♥</span> por Cesco</span>
+      <div class="engine" id="engineStatus">Verificando o motor de download…</div>
+    </div>
+  </nav>
+
+  <main class="content">
+    <!-- ============ BAIXAR ============ -->
+    <section class="view" id="view-baixar">
+      <div id="stepLink">
+        <header class="head">
+          <h1>Baixar vídeo ou música</h1>
+          <p>Cole o link do YouTube, Instagram ou outra rede social.</p>
+        </header>
+        <div class="card stack">
+          <label for="urlInput" class="label">Link do vídeo</label>
+          <form class="row" id="linkForm">
+            <input id="urlInput" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" spellcheck="false">
+            <button type="button" class="btn" id="pasteBtn">Colar</button>
+            <button type="submit" class="btn primary" id="continueBtn">Continuar</button>
+          </form>
+          <div class="banner" id="clipBanner" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+            <span>Encontramos um link copiado: <strong id="clipUrl"></strong></span>
+            <button type="button" class="link-btn" id="useClip">Usar este link</button>
+          </div>
+          <div class="error" id="linkError" hidden></div>
+          <div class="chips">
+            <span class="muted small">Funciona com:</span>
+            <span class="chip">YouTube</span><span class="chip">Instagram</span><span class="chip">Facebook</span>
+            <span class="chip">TikTok</span><span class="chip">Vimeo</span><span class="muted small">e outros</span>
+          </div>
+          <div class="convert-hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Já tem o vídeo no computador?</span>
+            <button type="button" class="link-btn" data-convert-file>Converter para outro formato</button>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="row between"><h2>Baixados recentemente</h2><button class="link-btn" data-go="biblioteca">Ver biblioteca</button></div>
+          <div class="card list" id="recentList"></div>
+        </div>
+      </div>
+
+      <div id="stepOptions" hidden>
+        <button class="link-btn back" id="backBtn">← Voltar</button>
+        <div class="card media">
+          <div class="thumb" id="optThumb"></div>
+          <div class="media-info">
+            <span class="eyebrow" id="optSite"></span>
+            <h1 id="optTitle"></h1>
+            <span class="muted" id="optMeta"></span>
+          </div>
+        </div>
+        <div class="banner" id="listBanner" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span id="listBannerText">Este vídeo faz parte de uma playlist.</span>
+          <button type="button" class="link-btn" id="openPlaylist">Ver a playlist inteira</button>
+        </div>
+        <div class="stack-sm">
+          <span class="label">O que você quer baixar?</span>
+          <div class="segment" role="group" aria-label="Tipo de download">
+            <button class="seg active" data-mode="video">Vídeo</button>
+            <button class="seg" data-mode="audio">Só áudio</button>
+          </div>
+        </div>
+        <div class="stack-sm" id="videoOpts">
+          <span class="label">Resolução <span class="muted normal">(só aparecem as disponíveis neste vídeo)</span></span>
+          <div class="options" id="resOptions"></div>
+          <span class="muted small">Arquivo MP4, abre em qualquer computador e projetor.</span>
+        </div>
+        <div class="stack-sm" id="audioOpts" hidden>
+          <span class="label">Formato e qualidade do áudio</span>
+          <div class="options" id="audioOptions"></div>
+          <span class="muted small">A capa e o título do vídeo vão junto no arquivo.</span>
+        </div>
+        <div class="card row folder">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <div class="grow"><span class="muted small">Salvar em</span><div class="strong break" id="optFolder"></div></div>
+          <button class="btn" id="changeFolder">Alterar pasta</button>
+        </div>
+        <div class="row end action-bar">
+          <button class="btn" id="cancelOpts">Cancelar</button>
+          <button class="btn primary big" id="downloadBtn">Baixar agora</button>
+        </div>
+      </div>
+
+      <div id="stepPlaylist" hidden>
+        <button class="link-btn back" id="plBack">← Voltar</button>
+        <div class="card media">
+          <div class="thumb pl-thumb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 15l4 3-4 3z"/></svg>
+          </div>
+          <div class="media-info">
+            <span class="eyebrow" id="plSite">Playlist</span>
+            <h1 id="plTitle"></h1>
+            <span class="muted" id="plMeta"></span>
+          </div>
+        </div>
+        <div class="banner" id="plLimited" hidden>
+          <span>Este link é um <b>Mix</b> do YouTube, que não tem fim. Mostramos os primeiros 50 vídeos.</span>
+        </div>
+        <div class="stack-sm">
+          <div class="row between wrap">
+            <span class="label" id="plCount"></span>
+            <div class="row gap-sm">
+              <button type="button" class="link-btn" id="plAll">Marcar todos</button>
+              <span class="muted">·</span>
+              <button type="button" class="link-btn" id="plNone">Desmarcar todos</button>
+            </div>
+          </div>
+          <div class="card list pl-list" id="plList"></div>
+        </div>
+        <div class="stack-sm">
+          <span class="label">O que você quer baixar?</span>
+          <div class="segment" role="group" aria-label="Tipo de download">
+            <button class="seg active" data-plmode="video">Vídeo</button>
+            <button class="seg" data-plmode="audio">Só áudio</button>
+          </div>
+        </div>
+        <div class="stack-sm" id="plVideoOpts">
+          <span class="label">Resolução <span class="muted normal">(se algum vídeo não tiver, baixa a mais próxima abaixo)</span></span>
+          <div class="options" id="plResOptions"></div>
+        </div>
+        <div class="stack-sm" id="plAudioOpts" hidden>
+          <span class="label">Formato e qualidade do áudio</span>
+          <div class="options" id="plAudioOptions"></div>
+        </div>
+        <div class="card row folder">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <div class="grow"><span class="muted small">Salvar em</span><div class="strong break" id="plFolder"></div>
+            <label class="check small"><input type="checkbox" id="plSubfolder" checked>Criar uma pasta com o nome da playlist</label></div>
+          <button class="btn" id="plChangeFolder">Alterar pasta</button>
+        </div>
+        <div class="row end wrap action-bar">
+          <span class="muted small grow" id="plEstimate"></span>
+          <button class="btn" id="plCancel">Cancelar</button>
+          <button class="btn primary big" id="plDownload">Baixar</button>
+        </div>
+      </div>
+
+      <div class="loading" id="loading" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <span id="loadingText">Lendo as informações do vídeo…</span>
+      </div>
+    </section>
+
+    <!-- ============ FILA ============ -->
+    <section class="view" id="view-fila" hidden>
+      <header class="head row between">
+        <div><h1>Baixando</h1><p>Você pode colar outro link enquanto espera. Ele entra na fila.</p></div>
+        <button class="btn" id="clearDone">Limpar concluídos</button>
+      </header>
+      <div id="jobsList" class="stack"></div>
+    </section>
+
+    <!-- ============ BIBLIOTECA ============ -->
+    <section class="view" id="view-biblioteca" hidden>
+      <header class="head row between wrap">
+        <div><h1>Biblioteca</h1><p>Tudo o que já foi baixado neste computador. <span class="strong" id="libStats"></span></p></div>
+        <label class="search">Buscar
+          <input type="search" id="searchInput" placeholder="Nome do louvor ou vídeo">
+        </label>
+      </header>
+      <div class="row wrap gap-sm" role="group" aria-label="Filtro">
+        <button class="pill active" data-filter="all">Todos</button>
+        <button class="pill" data-filter="video">Vídeos</button>
+        <button class="pill" data-filter="audio">Músicas (áudio)</button>
+        <button class="btn push" id="selectToggle">Selecionar</button>
+        <button class="btn" data-convert-file>Converter arquivo do computador…</button>
+        <button class="link-btn" id="openDir">Abrir pasta</button>
+      </div>
+      <div id="libraryList" class="stack"></div>
+      <div class="row wrap action-bar" id="selectBar" hidden>
+        <span class="strong grow" id="selectInfo">Nenhum selecionado</span>
+        <button class="link-btn" id="selectAll">Selecionar todos</button>
+        <button class="btn" id="selectCancel">Cancelar</button>
+        <button class="btn" id="selectConvert" disabled>Converter…</button>
+        <button class="btn danger" id="selectDelete" disabled>Excluir…</button>
+      </div>
+    </section>
+
+    <!-- ============ CONFIGURAÇÕES ============ -->
+    <section class="view" id="view-config" hidden>
+      <header class="head"><h1>Configurações</h1><p>Ajuste uma vez e o programa lembra.</p></header>
+      <div class="card settings">
+        <div class="set-row">
+          <label for="setChurch" class="set-text"><span class="strong">Nome da igreja</span><span class="muted small">Aparece no topo do programa, abaixo de IASD</span></label>
+          <input id="setChurch" type="text" maxlength="40">
+        </div>
+        <div class="set-row">
+          <div class="set-text"><span class="strong">Aparência</span><span class="muted small">Cada pessoa escolhe o modo que acha melhor</span></div>
+          <div class="segment" role="group" aria-label="Aparência" id="themeSeg">
+            <button class="seg" data-theme-opt="light">Claro</button>
+            <button class="seg" data-theme-opt="dark">Escuro</button>
+            <button class="seg" data-theme-opt="system" id="systemThemeBtn">Igual ao sistema</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <div class="set-text"><span class="strong">Pasta dos downloads</span><span class="muted small break" id="setFolder"></span></div>
+          <button class="btn" id="setFolderBtn">Alterar</button>
+        </div>
+        <div class="set-row">
+          <div class="set-text"><span class="strong">Separar vídeos e áudios em pastas</span><span class="muted small">Cria as pastas “Vídeos” e “Áudios” dentro da pasta dos downloads</span></div>
+          <label class="check"><input type="checkbox" id="setSeparate">Separar</label>
+          <button class="btn" id="organizeBtn">Organizar arquivos antigos</button>
+        </div>
+        <div class="set-row">
+          <label for="setRes" class="set-text"><span class="strong">Resolução padrão de vídeo</span><span class="muted small">Já vem selecionada ao colar um link</span></label>
+          <select id="setRes">
+            <option value="2160">4K (2160p)</option><option value="1440">1440p</option><option value="1080">1080p (Full HD)</option>
+            <option value="720">720p (HD)</option><option value="480">480p</option><option value="360">360p</option>
+            <option value="best">Melhor disponível</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <label for="setAudio" class="set-text"><span class="strong">Formato padrão de áudio</span><span class="muted small">Usado em “Só áudio”</span></label>
+          <select id="setAudio">
+            <option value="mp3-320">MP3 · 320 kbps</option><option value="mp3-192">MP3 · 192 kbps</option>
+            <option value="mp3-128">MP3 · 128 kbps</option><option value="m4a">M4A · original</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <label for="setCookies" class="set-text"><span class="strong">Login para Instagram e vídeos restritos</span><span class="muted small">Usa a conta já aberta no navegador. Feche o navegador antes de baixar.</span></label>
+          <select id="setCookies">
+            <option value="none">Não usar</option><option value="firefox">Firefox</option>
+            <option value="edge">Microsoft Edge</option><option value="chrome">Google Chrome</option>
+          </select>
+        </div>
+      </div>
+      <div class="card set-row">
+        <div class="set-text"><span class="strong">Motor de download</span><span class="muted small" id="engineInfo"></span></div>
+        <label class="check"><input type="checkbox" id="setAutoUpdate">Atualizar sozinho ao abrir</label>
+        <button class="btn primary" id="updateNow">Verificar agora</button>
+      </div>
+      <section class="card about" aria-labelledby="aboutTitle">
+        <div class="about-head">
+          <div class="about-logo"><img src="assets/simbolo-branco.png" alt="" onerror="this.style.visibility='hidden'"></div>
+          <div>
+            <h2 id="aboutTitle">SevenKeep <span class="muted normal small" id="appVersion"></span></h2>
+            <span class="muted">Feito com <span class="heart" aria-label="amor">♥</span> por <b>Cesco</b> · Projeto SevenKeep</span>
+          </div>
+        </div>
+        <p>O SevenKeep nasceu de uma necessidade simples: baixar os vídeos e as músicas do culto de um jeito <b>fácil, prático e seguro</b>.</p>
+        <p>Até então, o caminho era usar sites de download cheios de propagandas, muitas vezes com conteúdos nada adequados para o ambiente da igreja, e com risco de vírus no computador. O SevenKeep resolve isso: sem anúncios, sem sites duvidosos. Basta colar o link do YouTube ou de outra rede social, escolher a qualidade e pronto, o vídeo fica guardado e pronto para tocar no telão, mesmo sem internet.</p>
+        <p>Feito para servir às igrejas adventistas e compartilhado de graça.</p>
+        <div class="about-contact">
+          <div><span class="strong">Sugestões, dúvidas ou problemas?</span><br><span class="muted">Fale comigo: sevenkeep.app@gmail.com</span></div>
+          <button class="btn primary" id="sendMail">Enviar e-mail</button>
+        </div>
+        <p class="muted small"><i>Use apenas conteúdos com permissão para uso no culto.</i></p>
+      </section>
+
+      <section class="card about licenses" aria-labelledby="licTitle">
+        <h2 id="licTitle">Licenças e documentos</h2>
+        <p>O SevenKeep é gratuito, sem fins lucrativos e de código aberto (software livre sob a GNU GPL 3). Ele usa estas ferramentas de outros autores, cada uma sob a sua própria licença:</p>
+        <ul class="lic-list">
+          <li><div><b>yt-dlp</b> <span class="muted">· motor de download (programa separado)</span></div><span class="muted small">Código: The Unlicense · executável: GNU GPL 3 ou posterior</span></li>
+          <li><div><b>FFmpeg e FFprobe</b> <span class="muted">· conversão (programas separados)</span></div><span class="muted small">GNU GPL 3 ou posterior</span></li>
+          <li><div><b>Python</b> <span class="muted">· linguagem do programa</span></div><span class="muted small">Python Software Foundation License 2</span></li>
+          <li><div><b>pywebview, Send2Trash e outras bibliotecas</b> <span class="muted">· janela e Lixeira</span></div><span class="muted small">BSD 3-Clause, MIT e PSF</span></li>
+          <li><div><b>PyInstaller</b> <span class="muted">· empacotamento</span></div><span class="muted small">GNU GPL 2 com exceção para programas gerados</span></li>
+        </ul>
+        <p class="muted small">O yt-dlp e o FFmpeg vão junto sem modificações e rodam como programas independentes; o código-fonte deles pode ser obtido conforme as Licenças de terceiros. O SevenKeep não é afiliado ao YouTube, Instagram, Facebook, TikTok ou a outros serviços citados, nem é um produto oficial da Igreja Adventista do Sétimo Dia. Cada pessoa é responsável pelo conteúdo que baixa.</p>
+        <div class="doc-grid">
+          <button class="btn" data-doc="LICENSE">Licença (GPL 3)</button>
+          <button class="btn" data-doc="THIRD_PARTY_LICENSES">Licenças de terceiros</button>
+          <button class="btn" data-doc="TERMS_OF_USE">Termos de uso</button>
+          <button class="btn" data-doc="PRIVACY_POLICY">Privacidade</button>
+        </div>
+        <p class="muted small">© 2026 Projeto SevenKeep · Software livre (GNU GPL 3) · Código-fonte: github.com/sevenkeep-app/sevenkeep · Contato: sevenkeep.app@gmail.com</p>
+      </section>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="modal-bg" id="convModal" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="convTitle">
+    <h2 id="convTitle">Converter</h2>
+    <p class="muted small" id="convWhat"></p>
+    <div class="stack-sm" id="convVideoBox">
+      <span class="label">Vídeo</span>
+      <div class="options" id="convVideo"></div>
+    </div>
+    <div class="stack-sm">
+      <span class="label">Áudio</span>
+      <div class="options" id="convAudio"></div>
+    </div>
+    <p class="muted small" id="convNote"></p>
+    <div class="modal-actions">
+      <button class="btn" id="convCancel">Cancelar</button>
+      <button class="btn primary" id="convGo" disabled>Converter</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="orgModal" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="orgTitle">
+    <h2 id="orgTitle">Organizar arquivos antigos?</h2>
+    <p class="muted">Os arquivos já baixados vão ser movidos para as pastas <b>Vídeos</b> e <b>Áudios</b>, dentro da pasta dos downloads. A Biblioteca continua funcionando normalmente.</p>
+    <p class="muted small">Arquivos fora da pasta do SevenKeep, ou abertos em outro programa, não são mexidos.</p>
+    <div class="modal-actions">
+      <button class="btn" id="orgCancel">Cancelar</button>
+      <button class="btn primary" id="orgGo">Organizar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="delModal" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+    <h2 id="delTitle">Excluir</h2>
+    <ul class="del-list" id="delList"></ul>
+    <p class="muted small" id="delNote"></p>
+    <div class="modal-actions">
+      <button class="btn" id="delCancel">Cancelar</button>
+      <button class="btn" id="delListOnly">Só tirar da lista</button>
+      <button class="btn danger" id="delFiles">Apagar do computador</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="docModal" hidden>
+  <div class="modal card doc-modal" role="dialog" aria-modal="true" aria-labelledby="docTitle">
+    <h2 id="docTitle">Documento</h2>
+    <pre class="doc-text" id="docText"></pre>
+    <div class="modal-actions">
+      <button class="btn" id="docFile">Abrir o arquivo</button>
+      <button class="btn primary" id="docClose">Fechar</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+﻿SEVENKEEP — TERMOS DE USO
+Versão 1.0 — dezembro de 2026
+Contato: sevenkeep.app@gmail.com
+
+Ao instalar ou usar o SevenKeep, você concorda com estes Termos e com a
+Licença do SevenKeep (LICENSE.txt, GNU GPL 3).
+
+
+1. O QUE É O SEVENKEEP
+
+O SevenKeep é uma ferramenta gratuita para preparar e organizar conteúdos
+multimídia — por exemplo, vídeos e músicas usados pelas equipes de sonoplastia
+e mídia de igrejas. Ele salva, no seu computador, conteúdos a partir de links
+que você mesmo informa, e converte arquivos entre formatos.
+
+O SevenKeep não hospeda, não indexa, não recomenda e não distribui conteúdo
+algum. Ele não concede nenhum direito sobre conteúdos de terceiros.
+
+
+2. SUA RESPONSABILIDADE SOBRE OS CONTEÚDOS
+
+2.1. Você só deve baixar, armazenar, converter, exibir ou reproduzir conteúdos
+quando tiver autorização para isso — por exemplo, porque o conteúdo é seu, é de
+domínio público, está sob uma licença que permite esse uso, ou porque você
+obteve permissão do titular dos direitos.
+
+2.2. O uso religioso, educativo, beneficente ou sem fins lucrativos não elimina,
+por si só, as obrigações de direitos autorais. A execução pública de músicas e
+a exibição de vídeos em cultos e eventos podem depender de autorização dos
+titulares ou de entidades de gestão coletiva, conforme a Lei nº 9.610/1998.
+Em caso de dúvida, consulte os titulares, a sua organização religiosa ou um
+profissional habilitado.
+
+2.3. Você deve respeitar os termos de uso das plataformas de onde os
+conteúdos vêm. Algumas plataformas não permitem baixar conteúdo fora dos
+recursos que elas oferecem, ou só permitem em certas condições.
+
+2.4. Não use o SevenKeep para violar direitos de terceiros, contornar medidas
+técnicas de proteção (DRM), acessar conteúdo sem autorização ou redistribuir
+conteúdo protegido.
+
+
+3. LOGIN E COOKIES DO NAVEGADOR (OPCIONAL)
+
+Se você ativar a opção de usar a sessão de um navegador, o SevenKeep permitirá
+que o yt-dlp leia, no seu próprio computador, os cookies daquele navegador para
+acessar conteúdos aos quais a sua conta já tem acesso. Use essa opção apenas
+com contas suas e de acordo com os termos da plataforma. Veja também a Política
+de Privacidade.
+
+
+4. SEM VÍNCULO COM PLATAFORMAS OU INSTITUIÇÕES
+
+O SevenKeep é um projeto independente. Não tem vínculo, patrocínio ou
+aprovação de YouTube, Google, Instagram, Facebook, Meta, TikTok, ByteDance,
+Vimeo ou de qualquer outra plataforma, nem dos projetos yt-dlp e FFmpeg. Os
+nomes dessas empresas e serviços são marcas dos seus respectivos titulares e
+são citados apenas para indicar compatibilidade.
+
+O SevenKeep também não é um produto oficial da Igreja Adventista do Sétimo Dia
+nem de suas organizações.
+
+
+5. FUNCIONAMENTO E MUDANÇAS DAS PLATAFORMAS
+
+As plataformas mudam com frequência e, por isso, um conteúdo pode deixar de ser
+baixado a qualquer momento. O SevenKeep pode atualizar automaticamente o
+yt-dlp para tentar manter a compatibilidade; essa opção pode ser desligada em
+Configurações.
+
+
+6. ARQUIVOS NO SEU COMPUTADOR
+
+O SevenKeep grava, move e (quando você pede) envia arquivos para a Lixeira. Faça
+cópias de segurança dos arquivos importantes. Os arquivos que você manda
+excluir vão para a Lixeira do sistema. O SevenKeep só apaga definitivamente
+arquivos temporários ou incompletos que ele mesmo estava criando (por exemplo,
+partes de um download já juntadas ou uma conversão cancelada).
+
+
+7. GARANTIA E RESPONSABILIDADE
+
+O SevenKeep é gratuito e fornecido "no estado em que se encontra". Na máxima
+extensão permitida pela legislação aplicável, o desenvolvedor não responde pelo
+uso que você faz dos conteúdos, por violações de direitos de terceiros cometidas
+pelo usuário, nem por perdas de arquivos. Nada nestes Termos exclui
+responsabilidades ou direitos que a lei não permita excluir.
+
+
+8. DENÚNCIAS E CONTATO
+
+Se você é titular de direitos e acredita que o SevenKeep está sendo usado de
+forma irregular, ou se tem qualquer dúvida sobre licenças, escreva para
+sevenkeep.app@gmail.com.
+
+
+9. ALTERAÇÕES E LEI APLICÁVEL
+
+Estes Termos podem mudar em versões futuras do SevenKeep; a versão que
+acompanha cada cópia é a que vale para ela. Aplicam-se as leis brasileiras.
